@@ -1,0 +1,57 @@
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2 class="text-danger">
+      👤 {{ trainerName }}'s Profile
+    </h2>
+
+     <div class="d-flex gap-2">
+
+    <button class="btn btn-outline-primary" (click)="goToCatalogue()">
+      Catalogue
+    </button>
+
+    <button class="btn btn-outline-danger" (click)="logout()">
+      Logout
+    </button>
+
+  </div>
+
+  </div>
+
+  <div class="card p-3 mb-4">
+    <h5>
+      Total Pokemon Caught: {{ caughtPokemon.length }}
+    </h5>
+  </div>
+
+  <div class="row">
+
+    @for (pokemon of caughtPokemon; track pokemon.name) {
+
+      <div class="col-md-3 mb-3">
+
+        <div class="card text-center p-2">
+
+          <img [src]="pokemon.image" class="img-fluid" style="width:100px  text-center;">
+
+          <h6 class="text-capitalize mt-2">
+            {{ pokemon.name }}
+          </h6>
+
+           <button
+    class="btn btn-danger btn-sm"
+    (click)="releasePokemon(pokemon)">
+    Release
+  </button>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
